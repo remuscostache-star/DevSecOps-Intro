@@ -1,0 +1,8 @@
+- rule: Write to /tmp in Container
+  desc: Detect any file write under /tmp inside a running container
+  condition: open_write and container and fd.name startswith /tmp/
+  output: >
+    File written under /tmp inside container
+    (container=%container.name user=%user.name file=%fd.name cmdline=%proc.cmdline)
+  priority: WARNING
+  tags: [container, drift]
